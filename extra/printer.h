@@ -191,6 +191,7 @@ namespace TG
     LRARROW,
     UARROW_2,
     DARROW_2,
+    X = 88,
     ULCORNER_1 = 218,
     DLCORNER_1 = 192,
     URCORNER_1 = 191,
@@ -281,9 +282,12 @@ namespace TG
   class Printer
   {
     public:
-      static const int kAlignLeft   = 0;
-      static const int kAlignCenter = 1;
-      static const int kAlignRight  = 2;
+      enum class TextAlignment
+      {
+        LEFT = 0,
+        CENTER,
+        RIGHT
+      };
 
       ~Printer()
       {
@@ -597,7 +601,7 @@ namespace TG
       void PrintFB(const int& x,
                    const int& y,
                    const std::string& text,
-                   int align,
+                   TextAlignment align,
                    const uint32_t& htmlColorFg,
                    const uint32_t& htmlColorBg = Colors::Black)
       {
@@ -606,19 +610,22 @@ namespace TG
 
         switch (align)
         {
-          case kAlignCenter:
+          case TextAlignment::CENTER:
           {
             int pixelWidth = text.length() * _tileWidthScaled;
             px -= pixelWidth / 2;
           }
           break;
 
-          case kAlignRight:
+          case TextAlignment::RIGHT:
           {
             int pixelWidth = text.length() * _tileWidthScaled;
             px -= pixelWidth;
           }
           break;
+
+          default:
+            break;
         }
 
         for (auto& c : text)
@@ -943,6 +950,12 @@ namespace TG
 
       // =======================================================================
 
+      enum class WindowBorderType
+      {
+        LINES = 0,
+        BLOCKS
+      };
+
       void DrawWindow(const Position& leftCorner,
                       const Position& size,
                       const std::string& header = std::string{},
@@ -951,7 +964,7 @@ namespace TG
                       const uint32_t& borderColor = Colors::White,
                       const uint32_t& borderBgColor = Colors::Black,
                       const uint32_t& bgColor = Colors::Black,
-                      int variant = 0)
+                      WindowBorderType variant = WindowBorderType::LINES)
       {
         auto res = GetPerimeter(leftCorner.X,
                                 leftCorner.Y,
@@ -971,7 +984,7 @@ namespace TG
         int vBarL;
         int vBarR;
 
-        if (variant == 0)
+        if (variant == WindowBorderType::LINES)
         {
           ulCorner = CP437IndexByType.at(NameCP437::ULCORNER_2);
           urCorner = CP437IndexByType.at(NameCP437::URCORNER_2);

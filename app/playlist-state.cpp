@@ -273,7 +273,7 @@ void PlaylistState::DrawDimensions()
     _printerRef.PrintFB(x,
                         0,
                         std::format("{}", (x % 10)),
-                        TG::Printer::kAlignLeft,
+                        TG::Printer::TextAlignment::LEFT,
                         ((x % 10 == 0) ?
                          TG::Colors::White :
                          TG::Colors::ShadesOfGrey::Eight));
@@ -284,7 +284,7 @@ void PlaylistState::DrawDimensions()
     _printerRef.PrintFB(0,
                         y,
                         std::format("{}", (y % 10)),
-                        TG::Printer::kAlignLeft,
+                        TG::Printer::TextAlignment::LEFT,
                         ((y % 10 == 0) ?
                          TG::Colors::White :
                          TG::Colors::ShadesOfGrey::Eight));
@@ -298,7 +298,7 @@ void PlaylistState::DisplayDeltaTime()
   _printerRef.PrintFB(0,
                       Constants::WindowCharHeightVisible,
                       std::format(" {} ", _drawTime),
-                      TG::Printer::kAlignLeft,
+                      TG::Printer::TextAlignment::LEFT,
                       TG::Colors::Yellow);
 }
 
@@ -307,15 +307,15 @@ void PlaylistState::DisplayDeltaTime()
 void PlaylistState::DrawWindowSize()
 {
   _printerRef.PrintFB(
-    Constants::WindowCharWidthVisible + 1,
-    Constants::WindowCharHeightVisible,
-    std::format(
-      " {}x{} ",
-      Constants::WindowCharWidthVisible,
-      Constants::WindowCharHeightVisible
-    ),
-    TG::Printer::kAlignRight,
-    TG::Colors::Yellow
+      Constants::WindowCharWidthVisible + 1
+    , Constants::WindowCharHeightVisible
+    , std::format(
+        " {}x{} "
+      , Constants::WindowCharWidthVisible
+      , Constants::WindowCharHeightVisible
+      )
+    , TG::Printer::TextAlignment::RIGHT
+    , TG::Colors::Yellow
   );
 }
 
@@ -334,7 +334,7 @@ void PlaylistState::DrawMouseInfo()
       _mouseClickData.CharPosY,
       (_mouseClickData.WasDoubleClick ? "DBL" : " - ")
     ),
-    TG::Printer::kAlignRight,
+    TG::Printer::TextAlignment::RIGHT,
     TG::Colors::Yellow
   );
 
@@ -342,7 +342,7 @@ void PlaylistState::DrawMouseInfo()
     Constants::WindowCharWidthVisible + 1,
     2,
     std::format(" {} {} ", _mouseX, _mouseY),
-    TG::Printer::kAlignRight,
+    TG::Printer::TextAlignment::RIGHT,
     TG::Colors::Cyan
   );
 }
@@ -365,7 +365,7 @@ void PlaylistState::DrawPlaylist()
     _printerRef.PrintFB(_playlist->Transform().x + _playlist->Transform().w / 2,
                         _playlist->Transform().y + _playlist->Transform().h / 2,
                         "drag and drop here",
-                        TG::Printer::kAlignCenter,
+                        TG::Printer::TextAlignment::CENTER,
                         TG::Colors::White);
     return;
   }

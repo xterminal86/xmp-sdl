@@ -280,7 +280,7 @@ class ListBox
           _printerRef.PrintFB(_transform.x + 1,
                               _transform.y + 1 + yPos,
                               _itemBackground,
-                              TG::Printer::kAlignLeft,
+                              TG::Printer::TextAlignment::LEFT,
                               TG::Colors::Blue,
                               TG::Colors::Blue);
 
@@ -293,7 +293,7 @@ class ListBox
               _printerRef.PrintFB(_transform.x + 2,
                                   _transform.y + 1 + yPos,
                                   *item,
-                                  TG::Printer::kAlignLeft,
+                                  TG::Printer::TextAlignment::LEFT,
                                   TG::Colors::White,
                                   TG::Colors::Blue);
             }
@@ -302,7 +302,7 @@ class ListBox
               _printerRef.PrintFB(_transform.x + 2,
                                   _transform.y + 1 + yPos,
                                   item->ToString(),
-                                  TG::Printer::kAlignLeft,
+                                  TG::Printer::TextAlignment::LEFT,
                                   TG::Colors::White,
                                   TG::Colors::Blue);
             }
@@ -326,7 +326,7 @@ class ListBox
             _printerRef.PrintFB(_transform.x + 2,
                                 _transform.y + 1 + yPos,
                                 std::format("{:p} - (null)", (void*)item),
-                                TG::Printer::kAlignLeft,
+                                TG::Printer::TextAlignment::LEFT,
                                 TG::Colors::White,
                                 TG::Colors::Blue);
           }
@@ -342,7 +342,7 @@ class ListBox
               _printerRef.PrintFB(_transform.x + 2,
                                   _transform.y + 1 + yPos,
                                   *item,
-                                  TG::Printer::kAlignLeft,
+                                  TG::Printer::TextAlignment::LEFT,
                                   TG::Colors::White);
             }
             else
@@ -350,7 +350,7 @@ class ListBox
               _printerRef.PrintFB(_transform.x + 2,
                                   _transform.y + 1 + yPos,
                                   item->ToString(),
-                                  TG::Printer::kAlignLeft,
+                                  TG::Printer::TextAlignment::LEFT,
                                   TG::Colors::White);
             }
 
@@ -373,7 +373,7 @@ class ListBox
             _printerRef.PrintFB(_transform.x + 2,
                                 _transform.y + 1 + yPos,
                                 std::format("{:p} - (null)", (void*)item),
-                                TG::Printer::kAlignLeft,
+                                TG::Printer::TextAlignment::LEFT,
                                 TG::Colors::White);
           }
         }

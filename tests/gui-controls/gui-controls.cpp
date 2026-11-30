@@ -29,12 +29,14 @@ std::vector<SliderPtr> Sliders;
 
 int64_t Counter = 0;
 
+bool IsRunning = true;
+
 void InitControls()
 {
-  List = std::make_unique<ListBox<std::string>>(10, 0, 30, 10, Printer, 4);
+  List = std::make_unique<ListBox<std::string>>(10, 1, 30, 10, Printer, 4);
 
   Buttons.emplace_back(
-    std::make_unique<Button>(0, 0, " + ", Printer)
+    std::make_unique<Button>(0, 1, " + ", Printer)
   );
 
   Buttons.back()->OnClick = []()
@@ -44,7 +46,7 @@ void InitControls()
   };
 
   Buttons.emplace_back(
-    std::make_unique<Button>(0, 4, " - ", Printer)
+    std::make_unique<Button>(0, 5, " - ", Printer)
   );
 
   Buttons.back()->OnClick = []()
@@ -78,6 +80,21 @@ void InitControls()
   Buttons.back()->OnClick = [btnDisabled]()
   {
     btnDisabled->SetEnabled( not btnDisabled->IsEnabled() );
+  };
+
+  Buttons.emplace_back(
+    std::make_unique<Button>(
+      Constants::WindowWidth - 32,
+      0,
+      TG::NameCP437::X,
+      GUIControl::GlyphRotation::A_0,
+      Printer
+    )
+  );
+
+  Buttons.back()->OnClick = []()
+  {
+    IsRunning = false;
   };
 
   Buttons.emplace_back(
@@ -139,22 +156,31 @@ void Draw()
 {
   Printer.Clear();
 
+  Printer.DrawFilledRect(0, 0, Constants::WindowWidth, 30, TG::Colors::Blue);
+
+  Printer.PrintFB(Constants::WindowCharWidthVisible / 2,
+                  0,
+                  " DRAG ME ",
+                  TG::Printer::TextAlignment::CENTER,
+                  TG::Colors::White,
+                  0x00AAAA);
+
   for (auto& b : Buttons)
   {
     b->Draw();
   }
 
   Printer.PrintFB(2,
-                  3,
+                  4,
                   std::format("{}", Counter),
-                  TG::Printer::kAlignLeft,
+                  TG::Printer::TextAlignment::LEFT,
                   TG::Colors::White);
 
   List->Draw();
 
-  Printer.DrawGlyph(100, 30, TG::NameCP437::UARROW_1, TG::Colors::White, TG::Colors::Red, 0);
-  Printer.DrawGlyph(100, 62, TG::NameCP437::UARROW_1, TG::Colors::White, TG::Colors::Red, 45);
-  Printer.DrawGlyph(100, 94, TG::NameCP437::UARROW_1, TG::Colors::White, TG::Colors::Red, 90);
+  Printer.DrawGlyph(100,  40, TG::NameCP437::UARROW_1, TG::Colors::White, TG::Colors::Red, 0);
+  Printer.DrawGlyph(100,  72, TG::NameCP437::UARROW_1, TG::Colors::White, TG::Colors::Red, 45);
+  Printer.DrawGlyph(100, 104, TG::NameCP437::UARROW_1, TG::Colors::White, TG::Colors::Red, 90);
 
   Printer.DrawLine(800, 200, 850, 300, TG::Colors::Yellow);
 
@@ -162,7 +188,7 @@ void Draw()
   Printer.PrintFB(Constants::WindowCharWidthVisible,
                   Constants::WindowCharHeightVisible,
                   std::to_string(DeltaTime),
-                  TG::Printer::kAlignRight,
+                  TG::Printer::TextAlignment::RIGHT,
                   TG::Colors::Yellow);
 
   for (SliderPtr& s : Sliders)
@@ -175,6 +201,20 @@ void Draw()
 
 // =============================================================================
 
+SDL_HitTestResult HitTestCallback(SDL_Window* win,
+                                  const SDL_Point* area,
+                                  void* data)
+{
+  if (area->x < ((int)Constants::WindowWidth - 32) and area->y < 30)
+  {
+    return SDL_HitTestResult::SDL_HITTEST_DRAGGABLE;
+  }
+
+  return SDL_HitTestResult::SDL_HITTEST_NORMAL;
+}
+
+// =============================================================================
+
 int main(int argc, char* argv[])
 {
   if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) != 0)
@@ -183,16 +223,26 @@ int main(int argc, char* argv[])
     return false;
   }
 
+  uint32_t flags = SDL_WINDOW_SHOWN | SDL_WINDOW_BORDERLESS;
+
   Window = SDL_CreateWindow("GUI controls test",
                             100, 100,
                             Constants::WindowWidth,
                             Constants::WindowHeight,
-                            SDL_WINDOW_SHOWN);
+                            flags);
   if (Window == nullptr)
   {
     SDL_LogError(SDL_LOG_CATEGORY_ERROR,
                  "Failed to create SDL window: '%s'",
                  SDL_GetError());
+    return false;
+  }
+
+  int rc = SDL_SetWindowHitTest(Window, HitTestCallback, nullptr);
+  if (rc == -1)
+  {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR,
+                 "SDL_SetWindowHitTest(): '%s'", SDL_GetError());
     return false;
   }
 
@@ -256,7 +306,7 @@ int main(int argc, char* argv[])
 
   uint64_t updateAfter = 0;
 
-  while (true)
+  while (IsRunning)
   {
     while (SDL_PollEvent(&evt))
     {

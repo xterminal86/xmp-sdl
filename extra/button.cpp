@@ -98,7 +98,7 @@ void Button::DrawDisabled()
       _transform.x + 1,
       _transform.y + 1,
       _text,
-      TG::Printer::kAlignLeft,
+      TG::Printer::TextAlignment::LEFT,
       Constants::GUIDisabledColor,
       TG::Colors::None
     );
@@ -165,7 +165,7 @@ void Button::DrawEnabled()
         _transform.y + 2,
         _glyph,
         _fgColor,
-        _bgColor
+        ( (_hoverFlag and not _mdownFlag) ? kHoverColor : _bgColor )
       );
     }
   }
@@ -175,7 +175,7 @@ void Button::DrawEnabled()
       _transform.x + 1,
       _transform.y + 1,
       _text,
-      TG::Printer::kAlignLeft,
+      TG::Printer::TextAlignment::LEFT,
       _fgColor,
       ( (_hoverFlag and not _mdownFlag) ? kHoverColor : _bgColor )
     );

@@ -108,7 +108,7 @@ void ToggleButton::DrawDisabled()
       _transform.x + 1,
       _transform.y + 1,
       _text,
-      TG::Printer::kAlignLeft,
+      TG::Printer::TextAlignment::LEFT,
       Constants::GUIDisabledColor,
       TG::Colors::None
     );
@@ -214,7 +214,7 @@ void ToggleButton::DrawToggled()
         _transform.x + 1,
         _transform.y + 1,
         _text,
-        TG::Printer::kAlignLeft,
+        TG::Printer::TextAlignment::LEFT,
         _fgColor,
         kActionColor
       );
@@ -225,7 +225,7 @@ void ToggleButton::DrawToggled()
         _transform.x + 1,
         _transform.y + 1,
         _text,
-        TG::Printer::kAlignLeft,
+        TG::Printer::TextAlignment::LEFT,
         TG::Colors::White,
         ( _hoverFlag ? kToggledHoverColor : kToggledColor )
       );
@@ -332,7 +332,7 @@ void ToggleButton::DrawUntoggled()
         _transform.x + 1,
         _transform.y + 1,
         _text,
-        TG::Printer::kAlignLeft,
+        TG::Printer::TextAlignment::LEFT,
         _fgColor,
         kActionColor
       );
@@ -343,7 +343,7 @@ void ToggleButton::DrawUntoggled()
         _transform.x + 1,
         _transform.y + 1,
         _text,
-        TG::Printer::kAlignLeft,
+        TG::Printer::TextAlignment::LEFT,
         _fgColor,
         (_hoverFlag ? kToggledHoverColor : TG::Colors::Black)
       );

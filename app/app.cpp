@@ -49,11 +49,13 @@ bool Application::InitSound()
 
 bool Application::InitDrawing()
 {
+  uint32_t flags = SDL_WINDOW_SHOWN | SDL_WINDOW_BORDERLESS;
+
   _window = SDL_CreateWindow("xmp-sdl music player",
                              100, 100,
                              Constants::WindowWidth,
                              Constants::WindowHeight,
-                             SDL_WINDOW_SHOWN);
+                             flags);
   if (_window == nullptr)
   {
     SDL_LogError(SDL_LOG_CATEGORY_ERROR,

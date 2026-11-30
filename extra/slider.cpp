@@ -222,7 +222,7 @@ void Slider::Draw()
         _transform.x / Constants::CharWidth + 3
       , _transform.y / Constants::CharHeight + 1
       , std::format("{} ({:.2f})", GetValue(), _ratio)
-      , TG::Printer::kAlignLeft
+      , TG::Printer::TextAlignment::LEFT
       , TG::Colors::Yellow
     );
   }
@@ -232,7 +232,7 @@ void Slider::Draw()
         _transform.x / Constants::CharWidth + 2
       , _transform.y / Constants::CharHeight - 1
       , std::format("{} ({:.2f})", GetValue(), _ratio)
-      , TG::Printer::kAlignLeft
+      , TG::Printer::TextAlignment::LEFT
       , TG::Colors::Yellow
     );
   }
