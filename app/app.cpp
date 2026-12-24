@@ -47,12 +47,27 @@ bool Application::InitSound()
 
 // =============================================================================
 
+SDL_HitTestResult HitTestCallback(SDL_Window* win,
+                                  const SDL_Point* area,
+                                  void* data)
+{
+  if (area->x < ((int)Constants::WindowWidth - 32) and area->y < 30)
+  {
+    return SDL_HitTestResult::SDL_HITTEST_DRAGGABLE;
+  }
+
+  return SDL_HitTestResult::SDL_HITTEST_NORMAL;
+}
+
+// =============================================================================
+
 bool Application::InitDrawing()
 {
   uint32_t flags = SDL_WINDOW_SHOWN | SDL_WINDOW_BORDERLESS;
 
   _window = SDL_CreateWindow("xmp-sdl music player",
-                             100, 100,
+                             SDL_WINDOWPOS_CENTERED,
+                             SDL_WINDOWPOS_CENTERED,
                              Constants::WindowWidth,
                              Constants::WindowHeight,
                              flags);
@@ -62,6 +77,14 @@ bool Application::InitDrawing()
                  "Failed to create SDL window: '%s'",
                  SDL_GetError());
     return false;
+  }
+
+  int rc = SDL_SetWindowHitTest(_window, HitTestCallback, nullptr);
+  if (rc == -1)
+  {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR,
+                 "SDL_SetWindowHitTest(): '%s'", SDL_GetError());
+    return EXIT_FAILURE;
   }
 
   for (auto& kvp : _appStates)

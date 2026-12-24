@@ -41,6 +41,7 @@ target_include_directories(
   PUBLIC
   ${CMAKE_CURRENT_SOURCE_DIR}/../../app
   ${CMAKE_CURRENT_SOURCE_DIR}/../../extra
+  ${CMAKE_CURRENT_SOURCE_DIR}/../../third_party/libxmp/include
 )
 
 target_link_libraries(${TARGET_NAME} SDL2::SDL2)

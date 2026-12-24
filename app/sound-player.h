@@ -6,7 +6,7 @@
 
 #include <SDL2/SDL.h>
 
-#include <xmp.h>
+#include "xmp.h"
 
 #include "structs.h"
 

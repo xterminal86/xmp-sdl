@@ -86,6 +86,8 @@ static void AudioCallback(void* udata, uint8_t* stream, int len)
   }
 }
 
+// =============================================================================
+
 void SoundPlayer::SetParam(const std::string &paramStr, int param, int value)
 {
   int ec = xmp_set_player(_xmpContext, param, value);

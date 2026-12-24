@@ -1,9 +1,3 @@
-// *****************************************************************************
-//
-// Build from host system's terminal if Qt Creator from flatpak misbehaves.
-//
-// *****************************************************************************
-
 #include "app.h"
 
 int main()
@@ -13,11 +7,11 @@ int main()
   bool initOk = app.InitSDL() and app.InitSound() and app.InitDrawing();
   if (not initOk)
   {
-    return 1;
+    return EXIT_FAILURE;
   }
 
   app.Run();
 
-  return 0;
+  return EXIT_SUCCESS;
 }
 
