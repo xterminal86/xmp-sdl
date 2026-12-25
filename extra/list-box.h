@@ -5,7 +5,7 @@
 #include <format>
 #include <concepts>
 
-#include <SDL2/SDL.h>
+#include "SDL.h"
 
 #include "structs.h"
 #include "constants.h"

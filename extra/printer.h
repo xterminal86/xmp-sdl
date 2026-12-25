@@ -14,7 +14,7 @@
 #ifndef USE_SDL
   #include <ncurses.h>
 #else
-  #include <SDL2/SDL.h>
+  #include "SDL.h"
 #endif
 
 ///
