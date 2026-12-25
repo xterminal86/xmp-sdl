@@ -3,6 +3,7 @@
 #include "utils.h"
 
 #include <cstring>
+#include <limits>
 
 #define STR(what) #what
 

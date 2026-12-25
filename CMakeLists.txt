@@ -2,13 +2,26 @@ cmake_minimum_required(VERSION 3.17)
 set (TARGET_NAME xmplay-sdl)
 project (${TARGET_NAME})
 
+# --------------------------------- xmp ----------------------------------------
+
 set(BUILD_STATIC ON  CACHE INTERNAL "" FORCE)
 set(BUILD_SHARED OFF CACHE INTERNAL "" FORCE)
 set(LIBXMP_DOCS  OFF CACHE INTERNAL "" FORCE)
 
 add_subdirectory(third_party/libxmp)
 
+# --------------------------------- SDL2 ---------------------------------------
+
+set(SDL_SHARED   OFF CACHE BOOL "" FORCE)
+set(SDL_STATIC   ON  CACHE BOOL "" FORCE)
+set(SDL_TEST     OFF CACHE BOOL "" FORCE)
+set(SDL_EXAMPLES OFF CACHE BOOL "" FORCE)
+
+add_subdirectory(third_party/SDL)
+
 add_definitions(-DUSE_SDL)
+
+# ------------------------------------------------------------------------------
 
 add_compile_options(-Wall)
 add_compile_options(-Wfatal-errors)
@@ -24,6 +37,7 @@ endif()
 file(
   GLOB
   SOURCES
+
   ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/extra/*.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/app/*.cpp
@@ -43,16 +57,20 @@ set_target_properties(
   CXX_STANDARD 20
 )
 
-find_package(SDL2 REQUIRED)
-
 target_include_directories(
   ${TARGET_NAME}
   PUBLIC
   ${CMAKE_CURRENT_SOURCE_DIR}/app
   ${CMAKE_CURRENT_SOURCE_DIR}/extra
   ${CMAKE_CURRENT_SOURCE_DIR}/third_party/libxmp/include
+  ${CMAKE_CURRENT_SOURCE_DIR}/third_party/SDL/include
 )
 
-target_link_libraries(${TARGET_NAME} SDL2::SDL2 xmp_static)
+target_link_libraries(
+  ${TARGET_NAME}
+  SDL2::SDL2main
+  SDL2::SDL2-static
+  xmp_static
+)
 
 add_subdirectory(tests)

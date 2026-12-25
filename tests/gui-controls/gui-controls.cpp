@@ -2,7 +2,7 @@
 #include <vector>
 #include <format>
 
-#include <SDL2/SDL.h>
+#include "SDL.h"
 
 #include "printer.h"
 #include "constants.h"

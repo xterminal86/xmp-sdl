@@ -2,6 +2,7 @@
 #include "utils.h"
 
 #include <format>
+#include <cmath>
 
 Slider::Slider(int px,
                int py,

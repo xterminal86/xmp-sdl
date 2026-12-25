@@ -1,7 +1,7 @@
 #ifndef STATEBASE_H
 #define STATEBASE_H
 
-#include <SDL2/SDL.h>
+#include "SDL.h"
 
 #include "structs.h"
 
